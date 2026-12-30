@@ -1,0 +1,25 @@
+# Git repository
+.git
+.gitignore
+
+# Dependencies
+node_modules/
+
+# Environment files and secrets
+.env
+.env.*
+
+# Application data
+data/
+
+# Log files
+*.log
+logs/
+
+# Build and test artifacts
+coverage/
+dist/
+
+# Operating system files
+.DS_Store
+Thumbs.db
