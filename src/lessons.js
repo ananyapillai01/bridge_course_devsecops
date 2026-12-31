@@ -46,7 +46,7 @@ export function splitFrontmatter(raw) {
   if (!raw.startsWith("---\n")) return [{}, raw];
   const end = raw.indexOf("\n---\n", 4);
   if (end === -1) throw new Error("unterminated frontmatter");
-  return [Bun.YAML.parse(raw.slice(4, end)) ?? {}, raw.slice(end + 5)];
+  return [Bun.YAML.parse(raw.slice(5, end)) ?? {}, raw.slice(end + 5)];
 }
 
 function titleFrom(body) {
