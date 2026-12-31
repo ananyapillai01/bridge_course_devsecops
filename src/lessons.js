@@ -43,10 +43,17 @@ marked.use({
 });
 
 export function splitFrontmatter(raw) {
-  if (!raw.startsWith("---\n")) return [{}, raw];
-  const end = raw.indexOf("\n---\n", 4);
+  const normalized = raw.replace(/\r\n/g, "\n");
+
+  if (!normalized.startsWith("---\n")) return [{}, normalized];
+
+  const end = normalized.indexOf("\n---\n", 4);
   if (end === -1) throw new Error("unterminated frontmatter");
-  return [Bun.YAML.parse(raw.slice(4, end)) ?? {}, raw.slice(end + 5)];
+
+  return [
+    Bun.YAML.parse(normalized.slice(4, end)) ?? {},
+    normalized.slice(end + 5),
+  ];
 }
 
 function titleFrom(body) {
@@ -70,7 +77,8 @@ export async function loadLessons(dir = DEFAULT_DIR) {
     if (bySlug.has(slug)) throw new Error(`duplicate lesson slug: ${slug} in ${file} and ${bySlug.get(slug)}`);
     bySlug.set(slug, file);
 
-    const raw = await readFile(new URL(file, dir), "utf8");
+    const fileContent = await readFile(new URL(file, dir), "utf8");
+    const raw = fileContent.replace(/\r\n/g, "\n");
     const [meta, body] = splitFrontmatter(raw);
     lessons.push({
       slug,
